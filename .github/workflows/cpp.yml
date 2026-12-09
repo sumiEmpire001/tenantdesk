@@ -1,0 +1,15 @@
+name: C++ policy tests
+on:
+  push:
+    paths: ['cpp/**', '.github/workflows/cpp.yml']
+  pull_request:
+    paths: ['cpp/**', '.github/workflows/cpp.yml']
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -S cpp -B build
+      - run: cmake --build build --parallel
+      - run: ctest --test-dir build --output-on-failure
